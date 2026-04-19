@@ -1,0 +1,13 @@
+{
+  "name": "LUNA — Socratic Code-Healing Agents",
+  "description": "A cinematic multi-agent mission to heal code through Socratic guidance and autonomous repair.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "AI-powered Socratic tutoring",
+    "Autonomous code-healing multi-agent loop",
+    "Cinematic orbital visualization",
+    "Real-time TA pattern tracking"
+  ]
+}

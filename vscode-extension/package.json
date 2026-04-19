@@ -1,0 +1,118 @@
+{
+  "name": "luna-predictor",
+  "displayName": "LUNA Predictor",
+  "description": "Real-time, personalized code warnings from your LUNA mistake history — ML-backed diagnostics for Python, JavaScript & TypeScript.",
+  "version": "0.2.0",
+  "publisher": "Noir",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/luna-dev/luna-predictor.git"
+  },
+  "homepage": "https://github.com/luna-dev/luna-predictor#readme",
+  "bugs": {
+    "url": "https://github.com/luna-dev/luna-predictor/issues"
+  },
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0f172a",
+    "theme": "dark"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Machine Learning",
+    "Education"
+  ],
+  "keywords": [
+    "luna",
+    "learning",
+    "education",
+    "mistakes",
+    "diagnostics",
+    "python",
+    "javascript",
+    "typescript",
+    "ml",
+    "warnings"
+  ],
+  "activationEvents": [
+    "onLanguage:python",
+    "onLanguage:javascript",
+    "onLanguage:typescript",
+    "onView:luna.predictorPanel"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "LUNA Predictor",
+      "properties": {
+        "luna.backendUrl": {
+          "type": "string",
+          "default": "http://localhost:3000",
+          "description": "Base URL of the LUNA web server (Express). No trailing slash."
+        },
+        "luna.userId": {
+          "type": "string",
+          "default": "demo",
+          "description": "Student id sent to /api/ml/predict — match your LUNA session name, or use \"demo\" for seeded demo data."
+        }
+      }
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "luna-explorer",
+          "title": "LUNA",
+          "icon": "media/luna-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "luna-explorer": [
+        {
+          "id": "luna.predictorPanel",
+          "name": "Predictor",
+          "contextualTitle": "LUNA Predictor"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "luna.refreshPanel",
+        "title": "Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "luna.openSettings",
+        "title": "LUNA: Open Settings",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "luna.explainDiagnostic",
+        "title": "LUNA: Explain Warning"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "luna.refreshPanel",
+          "when": "view == luna.predictorPanel",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "package": "npx @vscode/vsce package --no-dependencies"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/vsce": "^2.24.0",
+    "typescript": "^5.3.0"
+  }
+}

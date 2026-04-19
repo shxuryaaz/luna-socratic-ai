@@ -1,0 +1,15 @@
+node_modules/
+build/
+dist/
+!vscode-extension/
+!vscode-extension/dist/
+!vscode-extension/dist/luna-predictor.vsix
+coverage/
+ml-backend/luna.db
+ml-backend/.venv/
+ml-backend/__pycache__/
+vscode-extension/out/
+.DS_Store
+*.log
+.env*
+!.env.example
