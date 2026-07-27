@@ -1,4 +1,4 @@
-# LUNA — Socratic Code Healing
+# LUNA Socratic Code Healing (Built by Shaurya Singh ) 
 
 LUNA is a **teaching stack** for programming courses: a **browser mission** that reviews student code, runs a **Socratic dialogue** (questions and MCQs instead of handing out fixes first), a **machine-learning layer** that remembers **per-student mistake patterns**, and a **VS Code extension** that surfaces personalized warnings in the editor using the same profile.
 
